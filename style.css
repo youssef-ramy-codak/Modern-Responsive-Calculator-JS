@@ -1,0 +1,216 @@
+:root {
+    --bg-color: #f5f5f5;
+    --text-color: #1a1a1a;
+    --calc-bg: #ffffff;
+    --btn-bg: #e0e0e0;
+    --btn-hover: #d0d0d0;
+    --operator-bg: #ff9f0a;
+    --operator-hover: #e08c09;
+    --equals-bg: #34c759;
+    --equals-hover: #28a745;
+    --clear-bg: #ff3b30;
+    --clear-hover: #d63031;
+    --display-bg: #f8f9fa;
+    --shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode {
+    --bg-color: #121212;
+    --text-color: #f5f5f5;
+    --calc-bg: #1e1e1e;
+    --btn-bg: #323232;
+    --btn-hover: #4a4a4a;
+    --display-bg: #2c2c2c;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 400px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.dev-badge {
+    background-color: var(--calc-bg);
+    color: var(--text-color);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Theme Toggle Switch */
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 30px;
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--btn-bg);
+    transition: .4s;
+    border-radius: 34px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.slider:before {
+    position: absolute;
+    content: "🌙";
+    height: 22px;
+    width: 22px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+input:checked + .slider {
+    background-color: #55acee;
+}
+
+input:checked + .slider:before {
+    transform: translateX(30px);
+    content: "☀️";
+}
+
+.calculator {
+    background-color: var(--calc-bg);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding: 20px;
+}
+
+.display {
+    background-color: var(--display-bg);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    padding: 15px;
+    text-align: left;
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    word-break: break-all;
+    overflow: hidden;
+    direction: ltr; /* Keeping display numbers LTR */
+}
+
+#previous-operand {
+    height: 30px;
+    font-size: 1.1rem;
+    color: #888;
+}
+
+#current-operand {
+    font-size: 2.2rem;
+    font-weight: bold;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.btn {
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    background-color: var(--btn-bg);
+    color: var(--text-color);
+    transition: transform 0.1s ease, filter 0.2s ease;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn:hover {
+    filter: brightness(0.9);
+}
+
+.btn-operator {
+    background-color: var(--operator-bg);
+    color: white;
+}
+
+.btn-operator:hover {
+    background-color: var(--operator-hover);
+}
+
+.btn-clear {
+    background-color: var(--clear-bg);
+    color: white;
+}
+
+.btn-clear:hover {
+    background-color: var(--clear-hover);
+}
+
+.btn-equals {
+    background-color: var(--equals-bg);
+    color: white;
+}
+
+.btn-equals:hover {
+    background-color: var(--equals-hover);
+}
+
+.span-two {
+    grid-column: span 2;
+}
+
+/* Responsiveness */
+@media (max-width: 350px) {
+    .buttons { gap: 8px; }
+    .btn { padding: 12px; font-size: 1rem; }
+    #current-operand { font-size: 1.8rem; }
+}
